@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# The example installs the newest versions composer.json allows.
+/composer.lock
+# A local manifest to try a checkout of the package (see README.md).
+/composer.local.json
+/composer.local.lock
