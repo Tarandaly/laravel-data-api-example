@@ -8,6 +8,8 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    // Seeded rows do not go through the change feed: Tarandaly downloads the tables when it
+    // connects, then follows the changes made afterwards.
     use WithoutModelEvents;
 
     /**
@@ -15,11 +17,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Users that tokens can act as (--user=<id>), to see App\Policies\InvoicePolicy at work.
+        User::factory()->create(['name' => 'Manager', 'email' => 'manager@example.com', 'is_manager' => true]);
+        User::factory()->create(['name' => 'Clerk', 'email' => 'clerk@example.com']);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            CountrySeeder::class,
+            ShopSeeder::class,
         ]);
     }
 }
