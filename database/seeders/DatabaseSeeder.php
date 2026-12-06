@@ -8,8 +8,8 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    // Seeded rows do not go through the change feed: Tarandaly downloads the tables when it
-    // connects, then follows the changes made afterwards.
+    // Seeded rows do not go through the change feed: Tarandaly downloads the records of a table
+    // when it is imported, then follows the changes made afterwards.
     use WithoutModelEvents;
 
     /**
