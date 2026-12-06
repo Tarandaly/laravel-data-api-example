@@ -18,6 +18,8 @@ class ShopPageTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Connect Tarandaly')
+            ->assertSee('Connect a database')
+            ->assertSee('Import a table…')
             ->assertSee(url('/tarandaly'))
             ->assertSee('Mona Adel')
             ->assertSee('شركة النيل للتجارة')

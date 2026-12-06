@@ -50,8 +50,8 @@ Open <http://localhost:8000>. The page shows the shop, the latest positions of t
 a customer from the web side, and refreshes itself every 5 seconds. It has no login, so it only answers when
 `APP_ENV` is `local`: do not deploy the example as it is.
 
-The seeders fill the shop without recording changes: Tarandaly downloads the tables when it connects, then follows
-the changes made afterwards.
+The seeders fill the shop without recording changes: Tarandaly downloads the records of a table when you import it,
+then follows the changes made afterwards.
 
 ## Connect Tarandaly
 
@@ -61,8 +61,16 @@ the changes made afterwards.
    php artisan tarandaly:token "Front desk PC" --ability="*"
    ```
 
-2. In Tarandaly, choose **Add data → Web app (API)**, then paste `http://localhost:8000/tarandaly` and the token.
-   Tarandaly tests the connection, reads the schema and adds the four tables to the workspace.
+2. In Tarandaly, open **Connections** (under the Data Manager), press **Connect a database** and choose **Web app**.
+   Paste `http://localhost:8000/tarandaly` and the token, press **Test connection** (it shows the four tables and
+   what the token may do with each), then save.
+
+3. Bring each table in with **Import a table…**, countries and customers first so that their links become relation
+   fields. Tarandaly keeps a copy of the records on the computer and sends every change to the application.
+
+Tarandaly never creates tables or columns in the application: what it can see and change is what the resources in
+[`app/Tarandaly`](app/Tarandaly) publish. The steps for Tarandaly users are in the
+[user guide](https://desktop.tarandaly.com/en/docs/web-apps).
 
 Plain HTTP is accepted from the computer itself only. To connect other computers, serve the application over HTTPS
 (behind a proxy, configure
@@ -76,9 +84,10 @@ Plain HTTP is accepted from the computer itself only. To connect other computers
 * Set a due date before the issue date, delete an invoice that was sent, or delete a customer who has invoices:
   the server refuses with a message, and Tarandaly shows it.
 * Mark an invoice as paid: the server fills in `paid_at`.
-* Disconnect, make changes in Tarandaly, then reconnect: the changes made offline are sent in order.
-* Give a token fewer abilities, for example `--ability="customers:read" --ability="invoices:*"`: the tables and
-  actions it may not use disappear from Tarandaly.
+* Stop `php artisan serve`, make changes in Tarandaly, then start it again: the changes made offline are sent in
+  order.
+* Give a token fewer abilities, for example `--ability="customers:read" --ability="invoices:*"`: with it,
+  **Test connection** lists only the tables the token may read, and Tarandaly allows only the actions it may use.
 * Make a token act as a user, so that [`InvoicePolicy`](app/Policies/InvoicePolicy.php) applies. The seeders create
   the users Manager (id 1) and Clerk (id 2):
 

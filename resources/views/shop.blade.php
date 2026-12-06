@@ -45,7 +45,8 @@
         <h2>Connect Tarandaly</h2>
         <ol>
             <li>Create a token: <code>php artisan tarandaly:token "Front desk PC" --ability="*"</code></li>
-            <li>In Tarandaly: <b>Add data → Web app (API)</b>, then paste the address <code>{{ $address }}</code> and the token.</li>
+            <li>In Tarandaly: <b>Connections</b> (under the Data Manager) → <b>Connect a database</b> → <b>Web app</b>. Paste the address <code>{{ $address }}</code> and the token, press <b>Test connection</b>, then save.</li>
+            <li>Bring each table in with <b>Import a table…</b>, countries and customers first. Tarandaly never creates tables or columns here: it shows what the resources publish.</li>
             <li>Change records in Tarandaly and watch them here, or add a customer below and watch Tarandaly.</li>
         </ol>
     </section>
@@ -100,7 +101,7 @@
                         <td class="muted">{{ \Illuminate\Support\Str::before((string) $change->created_at, '.') }}</td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="muted">No change yet. Seeded records are downloaded by Tarandaly when it connects.</td></tr>
+                    <tr><td colspan="5" class="muted">No change yet. Seeded records are downloaded by Tarandaly when a table is imported.</td></tr>
                 @endforelse
             </table>
         </section>

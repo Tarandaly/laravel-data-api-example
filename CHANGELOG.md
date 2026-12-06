@@ -7,6 +7,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed
+
+- The README and the home page told users to choose "Add data → Web app (API)" and said Tarandaly adds the tables
+  itself. They now give the real path: **Connections** → **Connect a database** → **Web app**, **Test connection**,
+  save, then **Import a table…** for each table. Tarandaly never creates tables or columns in the application.
+
 ## [1.0.0] - 2026-12-06
 
 First release: a small shop on Laravel 13 that publishes its tables to the Tarandaly desktop app with
